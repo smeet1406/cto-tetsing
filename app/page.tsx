@@ -1,12 +1,15 @@
+import { PortfolioSection } from '@/components/PortfolioSection';
+import { portfolioProjects } from '@/lib/portfolio-data';
+
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16 bg-white dark:bg-black">
+    <div className="min-h-screen font-sans">
+      <main className="flex min-h-screen w-full flex-col items-center justify-center gap-8 py-32 px-6 md:px-16">
         <svg
           viewBox="0 0 69 26"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="fill-black dark:fill-white"
+          className="fill-foreground"
         >
           <path d="M13.7917 24.3604C12.4622 25.3549 10.7895 25.8884 8.82032 25.8884C6.66971 25.8884 4.87412 25.3543 3.47587 24.3604H13.7917Z"></path>
           <path d="M27.8204 24.3604C26.802 25.2894 25.534 25.8884 24.1756 25.8884C22.4188 25.8884 21.02 25.339 20.108 24.3604H27.8204Z"></path>
@@ -38,12 +41,17 @@ export default function Home() {
           <path d="M53.2441 19.1264C54.0064 19.1264 55.2766 19.3724 55.2766 21.2718V24.5105C55.2766 24.9204 55.3275 25.3167 55.8991 25.3167C55.9499 25.3167 55.9627 25.4807 55.9627 25.549C55.9627 25.631 55.9499 25.795 55.8991 25.795H53.2823C53.2441 25.795 53.2187 25.6584 53.2187 25.5627C53.2187 25.4671 53.2314 25.3167 53.2823 25.3167C53.8666 25.3167 53.892 24.9204 53.892 24.5105V21.5178C53.892 19.9053 53.4347 19.8507 53.0536 19.8507C52.4184 19.8507 52.2024 20.3699 52.0119 20.7525V24.5105C52.0119 24.9341 52.0627 25.3167 52.6598 25.3167C52.7106 25.3167 52.7233 25.508 52.7233 25.549C52.7233 25.6037 52.6979 25.795 52.6598 25.795H49.8777C49.8269 25.795 49.8015 25.6583 49.8015 25.549C49.8015 25.4671 49.8269 25.3168 49.8777 25.3167C50.6526 25.3167 50.7034 24.9068 50.7034 24.5105V20.5476C50.7034 20.0693 50.5764 19.7413 49.8777 19.7413C49.8269 19.7413 49.8015 19.6047 49.8015 19.4954C49.8015 19.3861 49.8269 19.2631 49.8777 19.2631H51.6308C51.8213 19.2631 51.9611 19.3314 51.9992 19.673C52.0119 19.7687 52.0754 19.796 52.1389 19.7276C52.3422 19.4817 52.6598 19.1264 53.2441 19.1264Z"></path>
           <path d="M48.0394 25.9621H46.8V24.629H48.0394V25.9621Z"></path>
         </svg>
-        <div className="flex flex-col items-center text-center">
-          <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Ready for your first task
+        <div className="flex flex-col items-center text-center max-w-2xl">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight tracking-tight text-foreground mb-4">
+            Welcome to GrapeNova
           </h1>
+          <p className="text-lg text-foreground/70">
+            Explore our portfolio of innovative projects built with cutting-edge technologies
+          </p>
         </div>
       </main>
+
+      <PortfolioSection projects={portfolioProjects} />
     </div>
   );
 }
