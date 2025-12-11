@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Palette - GrapeNova */
+  --grape-50: #f5f3ff;
+  --grape-100: #ede9fe;
+  --grape-200: #ddd6fe;
+  --grape-300: #c4b5fd;
+  --grape-400: #a78bfa;
+  --grape-500: #8b5cf6;
+  --grape-600: #7c3aed;
+  --grape-700: #6d28d9;
+  --grape-800: #5b21b6;
+  --grape-900: #4c1d95;
+  --grape-950: #2e1065;
+
+  --nova-cyan: #22d3ee;
+  --nova-pink: #f472b6;
+
+  /* Theme Colors */
+  --background: #030014;
+  --foreground: #ededed;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 12px;
+
+  /* Spacing */
+  --spacing-container: 1rem;
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+  --spacing-section-lg: 8rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  
+  --color-grape-50: var(--grape-50);
+  --color-grape-100: var(--grape-100);
+  --color-grape-200: var(--grape-200);
+  --color-grape-300: var(--grape-300);
+  --color-grape-400: var(--grape-400);
+  --color-grape-500: var(--grape-500);
+  --color-grape-600: var(--grape-600);
+  --color-grape-700: var(--grape-700);
+  --color-grape-800: var(--grape-800);
+  --color-grape-900: var(--grape-900);
+  --color-grape-950: var(--grape-950);
+  
+  --color-nova-cyan: var(--nova-cyan);
+  --color-nova-pink: var(--nova-pink);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-orbitron);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  
+  /* Dark-friendly mesh gradient */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.15), transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(34, 211, 238, 0.1), transparent 40%),
+    radial-gradient(circle at 0% 50%, rgba(109, 40, 217, 0.1), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background); 
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grape-900);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--grape-700); 
+}
+
+/* Utilities */
+@utility glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+@utility text-gradient {
+  background: linear-gradient(to right, var(--grape-400), var(--nova-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

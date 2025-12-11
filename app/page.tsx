@@ -1,12 +1,12 @@
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16 bg-white dark:bg-black">
+    <div className="flex min-h-screen items-center justify-center font-sans">
+      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16">
         <svg
           viewBox="0 0 69 26"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="fill-black dark:fill-white"
+          className="fill-foreground"
         >
           <path d="M13.7917 24.3604C12.4622 25.3549 10.7895 25.8884 8.82032 25.8884C6.66971 25.8884 4.87412 25.3543 3.47587 24.3604H13.7917Z"></path>
           <path d="M27.8204 24.3604C26.802 25.2894 25.534 25.8884 24.1756 25.8884C22.4188 25.8884 21.02 25.339 20.108 24.3604H27.8204Z"></path>
@@ -39,7 +39,7 @@ export default function Home() {
           <path d="M48.0394 25.9621H46.8V24.629H48.0394V25.9621Z"></path>
         </svg>
         <div className="flex flex-col items-center text-center">
-          <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+          <h1 className="max-w-md text-3xl font-display font-semibold leading-10 tracking-tight text-gradient">
             Ready for your first task
           </h1>
         </div>
